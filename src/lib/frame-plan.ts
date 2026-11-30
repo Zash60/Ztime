@@ -49,9 +49,15 @@ export function encoderSettings(config: TimerConfig): { bitrate: number; frameRa
   }
 }
 
+export interface Estimate {
+  frames: number
+  seconds: number
+  warning: string
+}
+
 // Frame-count forecast plus the current app's big-render warning:
 // >7200 frames anywhere, or >1800 frames at 4K.
-export function estimate(config: TimerConfig): { frames: number; seconds: number; warning: string } {
+export function estimate(config: TimerConfig): Estimate {
   const times = frameTimes(config.finalTimeMs, config.fps)
   const frames = times.length
   const heavy4k = frames > 1800 && config.width === 3840 && config.height === 2160

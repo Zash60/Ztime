@@ -213,3 +213,134 @@ body {
   flex-direction: column;
   gap: 14px;
 }
+/* ---- config panel --------------------------------------------------- */
+
+.rig-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: var(--rig-hairline-strong);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+  padding: 20px;
+  min-width: 0;
+}
+
+.rig-panel-title {
+  font-family: var(--rig-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+  margin: 0;
+}
+
+.rig-fieldset {
+  border: var(--rig-hairline);
+  border-radius: var(--md-sys-shape-corner-medium);
+  margin: 0;
+  padding: 12px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rig-fieldset legend {
+  font-family: var(--rig-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0 6px;
+}
+
+.rig-field-error {
+  margin: -10px 0 0;
+  min-height: 0;
+  font-size: 12px;
+  color: var(--md-sys-color-error);
+}
+
+.rig-field-error:empty {
+  display: none;
+}
+
+.rig-format-example,
+.rig-readout {
+  margin: 0;
+  font-family: var(--rig-mono);
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rig-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.rig-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rig-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--md-sys-color-error);
+}
+
+.rig-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rig-finish {
+  border: var(--rig-hairline-strong);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-high);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rig-finish-label {
+  font-family: var(--rig-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rig-finish-time {
+  font-family: var(--rig-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+}
+
+.rig-finish-detail {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rig-error-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-medium);
+  padding: 12px;
+  font-size: 13px;
+  color: var(--md-sys-color-error);
+}
