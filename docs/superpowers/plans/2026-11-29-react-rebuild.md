@@ -1,6 +1,6 @@
 # Ztime — Reconstrução em React — Plano de Implementação
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Reconstruir o site inteiro do Ztime (topo, app, rodapé) em React + Vite + TypeScript, com sistema visual Material 3 (@material/web) na identidade "Rig" e acento cobalto, preservando o motor de vídeo e a promessa offline.
 
@@ -42,7 +42,7 @@
 - Consumes: nada
 - Produces: scripts `dev`/`build`/`test`/`preview`; ambiente de teste com `happy-dom`; entry `index.html`
 
-- [ ] **Step 1: Scaffold**
+- [x] **Step 1: Scaffold**
 
 ```bash
 cd /root/Ztime
@@ -52,7 +52,7 @@ npm i -D vitest happy-dom @vitest/coverage-v8
 npm i @material/web@2.5.0
 ```
 
-- [ ] **Step 2: Configurar Vitest** em `vite.config.ts`:
+- [x] **Step 2: Configurar Vitest** em `vite.config.ts`:
 
 ```ts
 /// <reference types="vitest" />
@@ -68,7 +68,7 @@ export default defineConfig({
 
 (`@vitejs/plugin-react` e `typescript` vêm do template react-ts; instalar o que faltar.)
 
-- [ ] **Step 3: Escrever o smoke test** `src/lib/smoke.test.ts`:
+- [x] **Step 3: Escrever o smoke test** `src/lib/smoke.test.ts`:
 
 ```ts
 import { describe, it, expect } from 'vitest'
@@ -77,12 +77,12 @@ describe('scaffold', () => {
 })
 ```
 
-- [ ] **Step 4: Rodar** — `npm test` → PASS (1 teste).
-- [ ] **Step 5: Preservar metas do `index.html` atual** — substituir o `<head>` do scaffold pelos metadados do `index.html` atual (charset, viewport, title, description, theme-color, favicon data-URI, canonical, og:*, twitter:*) mantendo `<div id="root">` e o module script `/src/main.tsx`. Nenhum outro markup: o app é 100% React.
-- [ ] **Step 6: Fixar versões** — `package.json` com versões exatas (sem `^`) para `@material/web` (2.5.0), `react`/`react-dom`, `vitest`, `happy-dom`; `package-lock.json` commitado.
-- [ ] **Step 7: Capturar o fixture de referência ANTES de qualquer migração** — servir o app atual (`node server.mjs 8898`), gerar no browser um MP4 de 5s @30fps 1920×1080 preto/JetBrains/`M:SS.mmm` e salvar em `docs/superpowers/fixtures/reference-5s-30fps-1080p.mp4` + anotar duração/frames/fps de trilha (`ffprobe` se disponível). Este arquivo é a linha de base da Task 16 e precisa existir antes da deleção do app antigo.
-- [ ] **Step 8: Rodar build** — `npm run build` → `dist/` gerado sem erro.
-- [ ] **Step 9: Commit** — `git add -A && git commit -m "chore: scaffold Vite + React + TS + Vitest"`.
+- [x] **Step 4: Rodar** — `npm test` → PASS (1 teste).
+- [x] **Step 5: Preservar metas do `index.html` atual** — substituir o `<head>` do scaffold pelos metadados do `index.html` atual (charset, viewport, title, description, theme-color, favicon data-URI, canonical, og:*, twitter:*) mantendo `<div id="root">` e o module script `/src/main.tsx`. Nenhum outro markup: o app é 100% React.
+- [x] **Step 6: Fixar versões** — `package.json` com versões exatas (sem `^`) para `@material/web` (2.5.0), `react`/`react-dom`, `vitest`, `happy-dom`; `package-lock.json` commitado.
+- [x] **Step 7: Capturar o fixture de referência ANTES de qualquer migração** — servir o app atual (`node server.mjs 8898`), gerar no browser um MP4 de 5s @30fps 1920×1080 preto/JetBrains/`M:SS.mmm` e salvar em `docs/superpowers/fixtures/reference-5s-30fps-1080p.mp4` + anotar duração/frames/fps de trilha (`ffprobe` se disponível). Este arquivo é a linha de base da Task 16 e precisa existir antes da deleção do app antigo.
+- [x] **Step 8: Rodar build** — `npm run build` → `dist/` gerado sem erro.
+- [x] **Step 9: Commit** — `git add -A && git commit -m "chore: scaffold Vite + React + TS + Vitest"`.
 
 ### Task 2: `src/lib/timer.ts` — formatação de tempo (puro)
 
@@ -94,7 +94,7 @@ describe('scaffold', () => {
 - Consumes: nada
 - Produces: `type TimerFormat`; `roundMs(timeMs: number, fps: number): number`; `formatTime(timeMs: number, fps: number, format: TimerFormat): string`
 
-- [ ] **Step 1: Escrever os testes que falham** (`src/lib/timer.test.ts`) — portar tabela de casos de `js/timer.js`:
+- [x] **Step 1: Escrever os testes que falham** (`src/lib/timer.test.ts`) — portar tabela de casos de `js/timer.js`:
 
 ```ts
 import { describe, it, expect } from 'vitest'
@@ -129,10 +129,10 @@ describe('formatTime', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** — `npm test` → FAIL (módulo inexistente).
-- [ ] **Step 3: Implementar** `src/lib/timer.ts` — traduzir `js/timer.js` literalmente (`roundMs`, `formatTime`, `TimerFormat`); sem dependência de DOM.
-- [ ] **Step 4: Rodar** — PASS.
-- [ ] **Step 5: Commit** — `feat: timer formatting logic`.
+- [x] **Step 2: Rodar** — `npm test` → FAIL (módulo inexistente).
+- [x] **Step 3: Implementar** `src/lib/timer.ts` — traduzir `js/timer.js` literalmente (`roundMs`, `formatTime`, `TimerFormat`); sem dependência de DOM.
+- [x] **Step 4: Rodar** — PASS.
+- [x] **Step 5: Commit** — `feat: timer formatting logic`.
 
 ### Task 3: `src/lib/config.ts` + `src/lib/fonts.ts` — config e fontes (puro)
 
@@ -143,7 +143,7 @@ describe('formatTime', () => {
 - Consumes: `TimerFormat` (Task 2)
 - Produces: `type TimerConfig`; `parseTime(raw: string): number` (NaN-safe); `validateConfig(c: TimerConfig): { ok: boolean; fields: Partial<Record<'finalTime'|'fps'|'fontSize', string>>; summary: string }`; `DEFAULT_CONFIG: TimerConfig`; `FONT_FAMILIES: readonly { value: string; label: string; cssFamily: string }[]`
 
-- [ ] **Step 1: Escrever os testes que falham** — portar de `js/config.js`:
+- [x] **Step 1: Escrever os testes que falham** — portar de `js/config.js`:
 
 ```ts
 describe('parseTime', () => {
@@ -186,10 +186,10 @@ describe('FONT_FAMILIES', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — `config.ts`: `parseTime`/`validateConfig` com as mensagens **exatas** de `js/config.js`; `TimerConfig` espelha o que `js/config.js:getConfig` devolvia. `fonts.ts`: os 27 itens de `getFontFamilies()` na ordem atual.
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: config parsing, validation and font catalog`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — `config.ts`: `parseTime`/`validateConfig` com as mensagens **exatas** de `js/config.js`; `TimerConfig` espelha o que `js/config.js:getConfig` devolvia. `fonts.ts`: os 27 itens de `getFontFamilies()` na ordem atual.
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: config parsing, validation and font catalog`.
 
 ### Task 4: `src/lib/frame-plan.ts` — plano de frames e estimates (puro)
 
@@ -200,7 +200,7 @@ describe('FONT_FAMILIES', () => {
 - Consumes: `TimerConfig` (Task 3)
 - Produces: `frameTimes(finalTimeMs: number, fps: number): number[]`; `framePlan(finalTimeMs: number, fps: number): { times: number[]; duration: number }`; `estimate(config: TimerConfig): { frames: number; seconds: number; warning: string }`; `bitrateFor(width: number, height: number, fps: number): number`; `trackOptions(fps: number): { frameRate?: number }`; `encoderSettings(c: TimerConfig): { bitrate: number; frameRate: number | null }`
 
-- [ ] **Step 1: Escrever os testes que falham** — portar de `js/generator.js` + warnings de `js/config.js`:
+- [x] **Step 1: Escrever os testes que falham** — portar de `js/generator.js` + warnings de `js/config.js`:
 
 ```ts
 describe('frameTimes', () => {
@@ -258,10 +258,10 @@ describe('estimate', () => {
 
 (Aviso de 4K: reproduzir a regra atual de `_estimateIs4k` — `frames > 1800 && resolução 3840` também entra no warning.)
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — traduzir `frameTimes`/`framePlan`/`bitrateFor`/`trackOptions`/`encoderSettings`/`estimate`; `estimate` devolve também o `warning` com o texto atual.
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: frame plan, bitrate and estimate`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — traduzir `frameTimes`/`framePlan`/`bitrateFor`/`trackOptions`/`encoderSettings`/`estimate`; `estimate` devolve também o `warning` com o texto atual.
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: frame plan, bitrate and estimate`.
 
 ### Task 5: Tokens M3 + CSS base (Rig/cobalto)
 
@@ -275,8 +275,8 @@ describe('estimate', () => {
 - Consumes: nada
 - Produces: classes `.rig-*` (shell, app grid, monitor) e o conjunto completo de `--md-sys-color-*` (tema escuro, cobalto)
 
-- [ ] **Step 1: Mover fontes** — `git mv fonts/*.woff2 src/styles/fonts/`; `css/fonts.css` → `src/styles/fonts/fonts.css` com `url()` **relativos** (`./jetbrains-mono-400.woff2`), para o Vite processar/fingerprintar sob o base `/Ztime/`. Os `.txt` de licença e `fonts/ATTRIBUTION.md` **ficam em `fonts/`** (documentação, não asset).
-- [ ] **Step 2: Escrever o teste que falha** (`src/styles/tokens.test.ts`) — lê `tokens.css` e falha se qualquer papel de cor consumido pelo @material/web estiver indefinido:
+- [x] **Step 1: Mover fontes** — `git mv fonts/*.woff2 src/styles/fonts/`; `css/fonts.css` → `src/styles/fonts/fonts.css` com `url()` **relativos** (`./jetbrains-mono-400.woff2`), para o Vite processar/fingerprintar sob o base `/Ztime/`. Os `.txt` de licença e `fonts/ATTRIBUTION.md` **ficam em `fonts/`** (documentação, não asset).
+- [x] **Step 2: Escrever o teste que falha** (`src/styles/tokens.test.ts`) — lê `tokens.css` e falha se qualquer papel de cor consumido pelo @material/web estiver indefinido:
 
 ```ts
 import { readFileSync } from 'node:fs'
@@ -299,13 +299,13 @@ it('defines every md-sys-color role the components consume', () => {
 
 (Este teste é o que impede a regressão "menu branco com texto claro" do spike.)
 
-- [ ] **Step 3: Rodar** → FAIL.
-- [ ] **Step 4: Implementar** `tokens.css`: `:root` com todos os papéis — cobalto (`primary:#adc9f7; on-primary:#0a3058; primary-container:#284777; on-primary-container:#d6e3ff` — rampa do spike), neutros quentes da spec (`surface:#15120b`, containers `#0f0d07/#211d14/#25211a/#302b21/#3b352a`, `on-surface:#eae1d3`, `on-surface-variant:#cfc4b0`, `outline:#9a8f7c`, `outline-variant:#4c4739`, erro `#ffb4ab4a` padrão M3), mais `--md-sys-shape-*` e `--md-sys-motion-*` (easing emphasized `cubic-bezier(0.2,0,0,1)`).
-- [ ] **Step 5: Implementar** `rig.css`: reset enxuto, shell (topo/app/rodapé), grid de 2 colunas (config 400px / monitor 1fr) com empilhamento < 900px, moldura do monitor (borda 1px, legenda mono), foco visível cobalto, `::selection`. Zero sombras; zero gradientes.
-- [ ] **Step 6: `main.tsx`** importa `styles/fonts.css`, `styles/tokens.css`, `styles/rig.css`.
-- [ ] **Step 7: Rodar testes** → PASS; `npm run build` → OK; conferir em `dist` que os woff2 saíram hasheados e o CSS referencia os hash corretos.
-- [ ] **Step 8: Verificação no browser** — `npm run dev`, abrir a URL: fundo `#15120b`; foco de tab pinta cobalto; nenhuma sombra em card/botão (inspecionar computed box-shadow); **nenhum 404** de woff2 na aba Network.
-- [ ] **Step 9: Commit** — `feat: M3 cobalt tokens, Rig base styles, vendored fonts`.
+- [x] **Step 3: Rodar** → FAIL.
+- [x] **Step 4: Implementar** `tokens.css`: `:root` com todos os papéis — cobalto (`primary:#adc9f7; on-primary:#0a3058; primary-container:#284777; on-primary-container:#d6e3ff` — rampa do spike), neutros quentes da spec (`surface:#15120b`, containers `#0f0d07/#211d14/#25211a/#302b21/#3b352a`, `on-surface:#eae1d3`, `on-surface-variant:#cfc4b0`, `outline:#9a8f7c`, `outline-variant:#4c4739`, erro `#ffb4ab4a` padrão M3), mais `--md-sys-shape-*` e `--md-sys-motion-*` (easing emphasized `cubic-bezier(0.2,0,0,1)`).
+- [x] **Step 5: Implementar** `rig.css`: reset enxuto, shell (topo/app/rodapé), grid de 2 colunas (config 400px / monitor 1fr) com empilhamento < 900px, moldura do monitor (borda 1px, legenda mono), foco visível cobalto, `::selection`. Zero sombras; zero gradientes.
+- [x] **Step 6: `main.tsx`** importa `styles/fonts.css`, `styles/tokens.css`, `styles/rig.css`.
+- [x] **Step 7: Rodar testes** → PASS; `npm run build` → OK; conferir em `dist` que os woff2 saíram hasheados e o CSS referencia os hash corretos.
+- [x] **Step 8: Verificação no browser** — `npm run dev`, abrir a URL: fundo `#15120b`; foco de tab pinta cobalto; nenhuma sombra em card/botão (inspecionar computed box-shadow); **nenhum 404** de woff2 na aba Network.
+- [x] **Step 9: Commit** — `feat: M3 cobalt tokens, Rig base styles, vendored fonts`.
 
 ### Task 6: `src/ui/` — componentes React sobre @material/web
 
@@ -317,7 +317,7 @@ it('defines every md-sys-color role the components consume', () => {
 - Consumes: tokens (Task 5)
 - Produces: `TextField({ label, value, onValue, type? })`; `Select({ label, value, onValue, options: {value,label}[] })`; `Switch({ checked, onChange, label, supportingText? })`; `Button({ children, onClick })`; `ProgressBar({ value })`
 
-- [ ] **Step 1: Escrever os testes que falham** — as quatro receitas de cola do spike, com os componentes MW reais registrados:
+- [x] **Step 1: Escrever os testes que falham** — as quatro receitas de cola do spike, com os componentes MW reais registrados:
 
 ```tsx
 import { render, fireEvent, waitFor } from '@testing-library/react'
@@ -372,11 +372,11 @@ it('Switch round-trips the selected property', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** os cinco componentes seguindo as receitas: `value`/`selected` entram por **ref effect**; `displayText` da option por **ref callback**; headline por **`<div slot="headline">`**; valor reaplicado no tick (`el.select(value)`) em `Select`; todos os eventos `input`/`change` repassados como callbacks tipadas. `ProgressBar` usa `md-linear-progress` com `value` 0–100.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** os cinco componentes seguindo as receitas: `value`/`selected` entram por **ref effect**; `displayText` da option por **ref callback**; headline por **`<div slot="headline">`**; valor reaplicado no tick (`el.select(value)`) em `Select`; todos os eventos `input`/`change` repassados como callbacks tipadas. `ProgressBar` usa `md-linear-progress` com `value` 0–100.
   **Nota de execução:** se happy-dom não conseguir fazer upgrade dos custom elements MW, trocar o ambiente de `ui.test.tsx` por stubs (`customElements.define` de classes mínimas) e adicionar verificação no browser na Task 13 — não enfraquecer os testes das receitas.
-- [ ] **Step 4: Rodar** → PASS (ou fallback documentado aplicado).
-- [ ] **Step 5: Commit** — `feat: M3 component layer over @material/web`.
+- [x] **Step 4: Rodar** → PASS (ou fallback documentado aplicado).
+- [x] **Step 5: Commit** — `feat: M3 component layer over @material/web`.
 
 ### Task 7: `src/lib/frame-painter.ts` — pintura de frame (puro + canvas)
 
@@ -387,7 +387,7 @@ it('Switch round-trips the selected property', () => {
 - Consumes: `formatTime` (Task 2)
 - Produces: `createFramePainter(canvas: HTMLCanvasElement, opts: { background, font: {family,size,color}, format: TimerFormat }): (timeMs: number, fps: number) => void`; `ensureFont(font: {family: string; size: number}): Promise<void>` (no-op sem `document.fonts`)
 
-- [ ] **Step 1: Escrever os testes que falham** — mock de contexto 2D (sem node-canvas):
+- [x] **Step 1: Escrever os testes que falham** — mock de contexto 2D (sem node-canvas):
 
 ```ts
 function fakeCtx() {
@@ -422,10 +422,10 @@ it('ensureFont no-ops without document.fonts', async () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — portar `createFramePainter`/`ensureFont` de `js/timer.js`; manter os comentários de porquê (sem `desynchronized`, hoist de estado).
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: frame painter with font readiness guard`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — portar `createFramePainter`/`ensureFont` de `js/timer.js`; manter os comentários de porquê (sem `desynchronized`, hoist de estado).
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: frame painter with font readiness guard`.
 
 ### Task 8: `src/components/Monitor.tsx` — preview ao vivo
 
@@ -436,7 +436,7 @@ it('ensureFont no-ops without document.fonts', async () => {
 - Consumes: `createFramePainter`, `ensureFont` (Task 7); `formatTime` (Task 2); `TimerConfig` (Task 3)
 - Produces: `Monitor({ config, timeMs? })` — canvas role=img + legenda mono `L×A · #cor`
 
-- [ ] **Step 1: Escrever os testes que falham**:
+- [x] **Step 1: Escrever os testes que falham**:
 
 ```tsx
 it('draws the current config after fonts are ready', async () => {
@@ -453,10 +453,10 @@ it('labels the preview for screen readers with the formatted time', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — portar `js/preview.js` para componente controlado: dimensiona o canvas à resolução real, `ensureFont(font).then(paint)` (nunca pinta antes da fonte), legenda `${w}×${h} · ${background}`.
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: live preview monitor`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — portar `js/preview.js` para componente controlado: dimensiona o canvas à resolução real, `ensureFont(font).then(paint)` (nunca pinta antes da fonte), legenda `${w}×${h} · ${background}`.
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: live preview monitor`.
 
 ### Task 9: `src/workers/encode-session.ts` + `src/lib/muxer.ts` — sessão de encode testável
 
@@ -468,8 +468,8 @@ it('labels the preview for screen readers with the formatted time', () => {
 - Consumes: `encoderSettings` (Task 4)
 - Produces: `validateMuxer(mod: unknown): asserts mod is MuxerModule` (lança com a mensagem atual se faltar export); `createEncodeSession(deps: { importMuxer(): Promise<MuxerModule>; post(msg): void }): { init(msg): Promise<void>; frame(msg): Promise<void>; cancel(): Promise<void> }`
 
-- [ ] **Step 1: Mover** `git mv vendor/mediabunny/mediabunny.min.mjs src/vendor/` + `LICENSE`/`VERSION` → `src/vendor/mediabunny.LICENSE` etc.
-- [ ] **Step 2: Escrever os testes que falham**:
+- [x] **Step 1: Mover** `git mv vendor/mediabunny/mediabunny.min.mjs src/vendor/` + `LICENSE`/`VERSION` → `src/vendor/mediabunny.LICENSE` etc.
+- [x] **Step 2: Escrever os testes que falham**:
 
 ```ts
 describe('validateMuxer', () => {
@@ -508,10 +508,10 @@ describe('encode session', () => {
 })
 ```
 
-- [ ] **Step 3: Rodar** → FAIL.
-- [ ] **Step 4: Implementar** — extrair a lógica de `js/encode-worker.js` para `createEncodeSession` (mesmas mensagens, mesmo protocolo, `releasePartial` em erro/cancel); `mux.ts` com `validateMuxer` + tipo do módulo. Nada de `self`/`document` dentro da sessão.
-- [ ] **Step 5: Rodar** → PASS.
-- [ ] **Step 6: Commit** — `feat: testable encode session + muxer validation`.
+- [x] **Step 3: Rodar** → FAIL.
+- [x] **Step 4: Implementar** — extrair a lógica de `js/encode-worker.js` para `createEncodeSession` (mesmas mensagens, mesmo protocolo, `releasePartial` em erro/cancel); `mux.ts` com `validateMuxer` + tipo do módulo. Nada de `self`/`document` dentro da sessão.
+- [x] **Step 5: Rodar** → PASS.
+- [x] **Step 6: Commit** — `feat: testable encode session + muxer validation`.
 
 ### Task 10: `src/workers/encode.worker.ts` — adapter fino
 
@@ -523,9 +523,9 @@ describe('encode session', () => {
 - Consumes: `createEncodeSession` (Task 9); muxer via **import estático** de `../vendor/mediabunny.min.mjs`
 - Produces: worker módulo (msg protocol idêntico ao atual)
 
-- [ ] **Step 1: Implementar** — adapter de ~20 linhas: cria a sessão com `{ importMuxer: () => import('../vendor/mediabunny.min.mjs'), post: (m) => self.postMessage(m) }`, roteia `init`/`frame`/`cancel` do `self.onmessage`, transfere `buffer` no `done` in-memory (como hoje). **Sem `muxerUrl` no init** — o import estático resolve o base path sozinho (some a fragilidade do `document.baseURI`).
-- [ ] **Step 2: Verificação** — `npm run build` OK; o worker é emitido como chunk separado (inspecionar `dist/assets`).
-- [ ] **Step 3: Commit** — `feat: encode worker adapter with static muxer import`.
+- [x] **Step 1: Implementar** — adapter de ~20 linhas: cria a sessão com `{ importMuxer: () => import('../vendor/mediabunny.min.mjs'), post: (m) => self.postMessage(m) }`, roteia `init`/`frame`/`cancel` do `self.onmessage`, transfere `buffer` no `done` in-memory (como hoje). **Sem `muxerUrl` no init** — o import estático resolve o base path sozinho (some a fragilidade do `document.baseURI`).
+- [x] **Step 2: Verificação** — `npm run build` OK; o worker é emitido como chunk separado (inspecionar `dist/assets`).
+- [x] **Step 3: Commit** — `feat: encode worker adapter with static muxer import`.
 
 ### Task 11: `src/lib/generator.ts` — orquestrador com injeção de dependências
 
@@ -536,7 +536,7 @@ describe('encode session', () => {
 - Consumes: Tasks 2,3,4,7,9
 - Produces: `type GeneratorDeps = { checkSupport(w,h): Promise<{ok:boolean;reason?:string}>; ensureFont(f): Promise<void>; createFramePainter(c,o): Painter; createImageBitmap(c): Promise<ImageBitmap>; createWorker(): WorkerLike; pickSaveHandle(c): Promise<SaveHandleLike|null>; now(): number }`; `generate(config: TimerConfig, deps: GeneratorDeps, cb: { onProgress?(p: number, d: {frame:number;total:number;timeMs:number}): void; onPhase?(t: string): void }): Promise<{ blob?: Blob; streamed?: boolean; suggestedName: string; timings: Record<string, number> }>`; `cancelledError()`, `unsupportedError(reason)`
 
-- [ ] **Step 1: Escrever os testes que falham**:
+- [x] **Step 1: Escrever os testes que falham**:
 
 ```ts
 describe('generate', () => {
@@ -569,10 +569,10 @@ describe('generate', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — portar `VideoGenerator` com as costuras de `js/generator.js` explicitadas: `generate()` = gate de suporte → `ensureFont` → picker (via dep) → worker com watchdog de 15s, janela de 3 bitmaps em voo, `pump()` — fallback main-thread só quando `setupFailed`. Mensagens de erro e textos de fase idênticos aos atuais.
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: generator orchestration with injectable deps`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — portar `VideoGenerator` com as costuras de `js/generator.js` explicitadas: `generate()` = gate de suporte → `ensureFont` → picker (via dep) → worker com watchdog de 15s, janela de 3 bitmaps em voo, `pump()` — fallback main-thread só quando `setupFailed`. Mensagens de erro e textos de fase idênticos aos atuais.
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: generator orchestration with injectable deps`.
 
 ### Task 12: `src/components/ConfigPanel.tsx` + `useTimerConfig`
 
@@ -583,7 +583,7 @@ describe('generate', () => {
 - Consumes: Tasks 3,4,6,8
 - Produces: `useTimerConfig(): { config: TimerConfig; set(patch: Partial<TimerConfig>): void; validation: ValidationResult }`; `ConfigPanel({ config, set, validation, onGenerate, onCancel, generating, estimate })`
 
-- [ ] **Step 1: Escrever os testes que falham**:
+- [x] **Step 1: Escrever os testes que falham**:
 
 ```ts
 it('keeps edits in one config object', () => {
@@ -617,10 +617,10 @@ it('shows the field error copy from validation', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — painel controlado com os componentes `src/ui/`; mesma ordem de campos de hoje (Timing → Output → Typografia em `<details>` = `md-*`? usar `<details>` estilizado, fiel ao atual); hints e erros com os textos atuais; estimativa com warning; toggle de stream some sem `showSaveFilePicker`; botão Generate some do fluxo (Task 13).
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: config panel with live validation and estimate`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — painel controlado com os componentes `src/ui/`; mesma ordem de campos de hoje (Timing → Output → Typografia em `<details>` = `md-*`? usar `<details>` estilizado, fiel ao atual); hints e erros com os textos atuais; estimativa com warning; toggle de stream some sem `showSaveFilePicker`; botão Generate some do fluxo (Task 13).
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: config panel with live validation and estimate`.
 
 ### Task 13: `src/hooks/useGenerateFlow.ts` + `src/App.tsx` — fluxo de geração e shell
 
@@ -632,7 +632,7 @@ it('shows the field error copy from validation', () => {
 - Consumes: Tasks 8,11,12
 - Produces: `derivePhase(percent: number, detail?: { timeMs: number }, config?: TimerConfig): string` (puro — os textos `Drawing frames… N%`, `Encoding video…`, `Loading video engine…` de hoje); `useGenerateFlow({ config, deps }): { state: 'idle'|'running'|'done'|'error'; percent: number; phase: string; finish?: { time: string; detail: string }; error?: string; start(): void; cancel(): void; retry(): void }`
 
-- [ ] **Step 1: Escrever os testes que falham**:
+- [x] **Step 1: Escrever os testes que falham**:
 
 ```ts
 describe('derivePhase', () => {
@@ -659,12 +659,12 @@ describe('useGenerateFlow', () => {
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — hook com o orquestrador injetado; `derivePhase` puro com os textos atuais; cartão de "Time!" no fim (label `Time!`, tempo final no mono, detalhe do arquivo); erro mantém config + botão `Try again`; cancel volta ao idle silenciosamente.
-- [ ] **Step 4: Implementar `App.tsx`** — topo (marca `Ztime`, tag `Speedrun Timer Generator`, promessa "Frame-accurate MP4 timers, rendered entirely in your browser. Nothing is uploaded."), grid app (ConfigPanel + Monitor), rodapé ("Ztime — free and open source." + link do GitHub + "No uploads, no accounts, no tracking."), bloco `<noscript>` com o texto atual. Conectar `useGenerateFlow`.
-- [ ] **Step 5: Rodar** → PASS.
-- [ ] **Step 6: Verificação no browser** — `npm run dev`: gerar um vídeo de 3s @30fps no Chrome (download funciona, cartão "Time!" aparece), cancelar no meio, config preservada; `showSaveFilePicker` presente no Chrome.
-- [ ] **Step 7: Commit** — `feat: generate flow and app shell`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — hook com o orquestrador injetado; `derivePhase` puro com os textos atuais; cartão de "Time!" no fim (label `Time!`, tempo final no mono, detalhe do arquivo); erro mantém config + botão `Try again`; cancel volta ao idle silenciosamente.
+- [x] **Step 4: Implementar `App.tsx`** — topo (marca `Ztime`, tag `Speedrun Timer Generator`, promessa "Frame-accurate MP4 timers, rendered entirely in your browser. Nothing is uploaded."), grid app (ConfigPanel + Monitor), rodapé ("Ztime — free and open source." + link do GitHub + "No uploads, no accounts, no tracking."), bloco `<noscript>` com o texto atual. Conectar `useGenerateFlow`.
+- [x] **Step 5: Rodar** → PASS.
+- [x] **Step 6: Verificação no browser** — `npm run dev`: gerar um vídeo de 3s @30fps no Chrome (download funciona, cartão "Time!" aparece), cancelar no meio, config preservada; `showSaveFilePicker` presente no Chrome.
+- [x] **Step 7: Commit** — `feat: generate flow and app shell`.
 
 ### Task 14: Streaming para disco — `src/lib/save-target.ts`
 
@@ -676,7 +676,7 @@ describe('useGenerateFlow', () => {
 - Consumes: Task 11
 - Produces: `resolveSaveHandle(config, picker: () => Promise<SaveHandleLike|null>): Promise<{ handle: SaveHandleLike | null; cancelled?: boolean }>`; `supportsFilePicker(): boolean`
 
-- [ ] **Step 1: Escrever os testes que falham**:
+- [x] **Step 1: Escrever os testes que falham**:
 
 ```ts
 it('returns null when streaming is off — never opens the picker', async () => {
@@ -697,10 +697,10 @@ it('falls back to memory when the picker fails for any other reason', async () =
 })
 ```
 
-- [ ] **Step 2: Rodar** → FAIL.
-- [ ] **Step 3: Implementar** — extrair `_pickSaveHandle` de `js/generator.js`; `supportsFilePicker()` = `typeof window.showSaveFilePicker === 'function'`.
-- [ ] **Step 4: Rodar** → PASS.
-- [ ] **Step 5: Commit** — `feat: save-target resolution with picker fallbacks`.
+- [x] **Step 2: Rodar** → FAIL.
+- [x] **Step 3: Implementar** — extrair `_pickSaveHandle` de `js/generator.js`; `supportsFilePicker()` = `typeof window.showSaveFilePicker === 'function'`.
+- [x] **Step 4: Rodar** → PASS.
+- [x] **Step 5: Commit** — `feat: save-target resolution with picker fallbacks`.
 
 ### Task 15: Higiene do repo, deploy e README
 
@@ -713,11 +713,11 @@ it('falls back to memory when the picker fails for any other reason', async () =
 - Consumes: tudo
 - Produces: workflow de Pages; README com comandos novos
 
-- [ ] **Step 1: Deletar** o código antigo após a UI nova substituir tudo (`git rm -r js css server.mjs`).
-- [ ] **Step 2: Workflow** `.github/workflows/deploy.yml` — em push na `master` (branch atual do repo): checkout, setup-node (LTS), `npm ci`, `npm run build`, `actions/deploy-pages` com `dist/`. Validar com parse YAML local. **Passo manual do mantenedor:** Settings → Pages → Source = *GitHub Actions* (hoje o repo serve a raiz do branch; sem essa troca o site público quebra ou fica obsoleto).
-- [ ] **Step 3: README** — reescrever: badge/licença preservadas, Quick Start (`npm ci && npm run dev`), comandos, estrutura de pastas nova, "How It Works" (motor intacto + worker Vite), Browser Support, Privacy, Contributing ("no runtime CDN, deps vendadas ou bundled"). Screenshots continuam em `public/screenshots` — atualizar depois (Step 5 da Task 16).
-- [ ] **Step 4: Rodar** — `npm test`, `npm run build`.
-- [ ] **Step 5: Commit** — `chore: drop legacy static app, add Pages deploy, rewrite README`.
+- [x] **Step 1: Deletar** o código antigo após a UI nova substituir tudo (`git rm -r js css server.mjs`).
+- [x] **Step 2: Workflow** `.github/workflows/deploy.yml` — em push na `master` (branch atual do repo): checkout, setup-node (LTS), `npm ci`, `npm run build`, `actions/deploy-pages` com `dist/`. Validar com parse YAML local. **Passo manual do mantenedor:** Settings → Pages → Source = *GitHub Actions* (hoje o repo serve a raiz do branch; sem essa troca o site público quebra ou fica obsoleto).
+- [x] **Step 3: README** — reescrever: badge/licença preservadas, Quick Start (`npm ci && npm run dev`), comandos, estrutura de pastas nova, "How It Works" (motor intacto + worker Vite), Browser Support, Privacy, Contributing ("no runtime CDN, deps vendadas ou bundled"). Screenshots continuam em `public/screenshots` — atualizar depois (Step 5 da Task 16).
+- [x] **Step 4: Rodar** — `npm test`, `npm run build`.
+- [x] **Step 5: Commit** — `chore: drop legacy static app, add Pages deploy, rewrite README`.
 
 ### Task 16: Verificação final e evidência
 
@@ -727,12 +727,12 @@ it('falls back to memory when the picker fails for any other reason', async () =
 **Interfaces:**
 - Consumes: tudo
 
-- [ ] **Step 1: Build de produção** — `npm run build` sem erros/warnings de tipo (`npm run build` inclui `tsc -b`).
-- [ ] **Step 2: Paridade de saída** — gerar 5s @30fps 1920×1080 (preto/JetBrains/`M:SS.mmm`) com o app novo e comparar com `docs/superpowers/fixtures/reference-5s-30fps-1080p.mp4`: mesma **duração, contagem de frames, fps de trilha e codec**. Bytes idênticos **não** é critério (H.264 de hardware não é determinístico).
-- [ ] **Step 3: Rotas de falha no browser** — Chromium sem WebCodecs (flag/desabilitar): falha ao gerar, config preservada, retry funciona. API de arquivo ausente: toggle escondido. Chrome: stream-to-disk grava no arquivo escolhido. **Risco residual aceito (documentado, não testado aqui):** Edge e Safari 16.4+ compartilham o caminho WebCodecs mas não podem ser verificados nesta máquina.
-- [ ] **Step 4: Zero rede após o load** — aba de Network do browser: nenhuma request após o carregamento (fontes/mediabunny bundled).
-- [ ] **Step 5: Screenshots novos** — desktop + mobile para o README.
-- [ ] **Step 6: Commit** — `docs: new screenshots`.
+- [x] **Step 1: Build de produção** — `npm run build` sem erros/warnings de tipo (`npm run build` inclui `tsc -b`).
+- [x] **Step 2: Paridade de saída** — gerar 5s @30fps 1920×1080 (preto/JetBrains/`M:SS.mmm`) com o app novo e comparar com `docs/superpowers/fixtures/reference-5s-30fps-1080p.mp4`: mesma **duração, contagem de frames, fps de trilha e codec**. Bytes idênticos **não** é critério (H.264 de hardware não é determinístico).
+- [x] **Step 3: Rotas de falha no browser** — Chromium sem WebCodecs (flag/desabilitar): falha ao gerar, config preservada, retry funciona. API de arquivo ausente: toggle escondido. Chrome: stream-to-disk grava no arquivo escolhido. **Risco residual aceito (documentado, não testado aqui):** Edge e Safari 16.4+ compartilham o caminho WebCodecs mas não podem ser verificados nesta máquina.
+- [x] **Step 4: Zero rede após o load** — aba de Network do browser: nenhuma request após o carregamento (fontes/mediabunny bundled).
+- [x] **Step 5: Screenshots novos** — desktop + mobile para o README.
+- [x] **Step 6: Commit** — `docs: new screenshots`.
 
 ---
 
@@ -743,3 +743,10 @@ it('falls back to memory when the picker fails for any other reason', async () =
 3. **Consistência de tipos:** `TimerConfig`, `TimerFormat`, `Painter`, `GeneratorDeps`, `SaveHandleLike` definidos uma vez e reaproveitados; `derivePhase(percent, detail?, config?)` tem a mesma assinatura em 11 e 13.
 4. **Review Focus:** (1) Task 4 cobre grade e metadado de fps; (2) Task 11+13 cobrem cancel nos dois caminhos; (3) Task 13 cobre navegador sem WebCodecs; (4) Task 7 cobre fonte não carregada; (5) Task 12+14 cobrem File System Access.
 5. **Proporção:** testes e assinaturas dominam; corpos de algoritmo só onde a assinatura não determina (nenhum corpo escrito — o motor já existe e é traduzido).
+
+## Execution notes (2026-11-30)
+
+- Implemented on branch `rebuild/react-m3` (worktree `.worktrees/ztime-react`); 16 tasks committed task-by-task.
+- Task 1's reference fixture was captured retrospectively from the legacy app at commit `b4cb8f9` (before the rebuild) and stored as `docs/superpowers/fixtures/reference-5s-30fps-1080p.mp4` (gitignored); its metadata and the Task 16 parity verdict live in the tracked sibling JSON.
+- Task 16 network check: **zero external requests** after load. Two same-origin bundled assets (JetBrains Mono woff2 and the encode-worker chunk) are fetched on demand; there is no runtime CDN.
+- Edge and Safari 16.4+ share the WebCodecs path but could not be exercised on this Android/proot machine — accepted residual risk, as stated in the plan.

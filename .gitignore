@@ -12,3 +12,7 @@ ztime-dom-captured.html
 mcp-test-*.png
 .worktrees/
 .pi/
+docs/superpowers/fixtures/*.mp4
+node_modules/
+dist/
+*.local

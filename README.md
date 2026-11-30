@@ -11,7 +11,7 @@ Generate pixel-accurate MP4 videos of a speedrun timer counting from 0 to your f
 
 | Desktop | Mobile |
 |---|---|
-| ![Desktop](screenshots/desktop.png) | ![Mobile](screenshots/mobile.png) |
+| ![Desktop](public/screenshots/desktop.png) | ![Mobile](public/screenshots/mobile.png) |
 
 ## Features
 
@@ -20,7 +20,7 @@ Generate pixel-accurate MP4 videos of a speedrun timer counting from 0 to your f
 - **Multiple resolutions** — HD 720p, Full HD 1080p, 4K
 - **11 timer formats** — from `M:SS.mmm` to `H:MM:SS` and centisecond/decisecond variants
 - **26 vendored monospace fonts** — JetBrains Mono, Space Mono, Share Tech Mono, Ubuntu Mono, Cascadia Code, VT323, Roboto Mono, IBM Plex Mono, Source Code Pro, Fira Code, Inconsolata, PT Mono, Noto Sans Mono, DM Mono, Anonymous Pro, Cutive Mono, Cousine, Overpass Mono, Red Hat Mono, Azeret Mono, Martian Mono, Sometype Mono, Spline Sans Mono, B612 Mono, Kode Mono, Fragment Mono — no CDN, no system-font dependency
-- **Hardware-accelerated encoding** — WebCodecs H.264 with realtime latency mode, running in a dedicated Web Worker (the UI stays responsive and the muxing never blocks the main thread)
+- **Hardware-accelerated encoding** — WebCodecs H.264 with realtime latency mode, running in a dedicated Vite-built Web Worker; the UI stays responsive and muxing never blocks the main thread
 - **Optional disk streaming** — with the File System Access API (Chrome/Edge) the MP4 is written straight to the file you pick as it encodes instead of being buffered in memory — a big win on long or 4K exports
 - **Per-export timing breakdown** — paint / encode / finalize timings are logged to the console on every export
 - **100% offline** — no server, no CDN, no upload; everything runs in your browser
@@ -29,15 +29,26 @@ Generate pixel-accurate MP4 videos of a speedrun timer counting from 0 to your f
 
 ## Quick Start
 
+Requires Node 20+ (Node 24 recommended).
+
 ```bash
 git clone https://github.com/Zash60/Ztime.git
 cd Ztime
-node server.mjs
+npm ci
+npm run dev
 ```
 
-Open **http://127.0.0.1:8899/** in Chrome, Edge, or Safari.
+Open the local URL printed by Vite (the app is served under `/Ztime/`).
 
-Any static file server works — no build step, no dependencies.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Vite dev server with hot reload |
+| `npm test` | Vitest unit / component suite |
+| `npm run build` | Type-check (`tsc -b`) and production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Oxlint static checks |
+
+Deployment is automated by `.github/workflows/deploy.yml` on pushes to `master`. **Maintainer setup once:** Settings → Pages → Source = *GitHub Actions*.
 
 ## Configuration
 
@@ -55,25 +66,32 @@ Any static file server works — no build step, no dependencies.
 
 ## How It Works
 
-1. **Frame plan** — the generator computes exact display times for every frame, starting at `00:00.000` and ending precisely on your final split
-2. **Canvas rendering** — each frame is painted on a `<canvas>` with the selected font, color, and format
-3. **Hardware encode** — frames are painted on the main thread (it owns the vendored fonts) as transferable `ImageBitmap`s and encoded in a **dedicated Web Worker** ([`js/encode-worker.js`](js/encode-worker.js)) via WebCodecs H.264 in realtime mode (no B-frames, no pipeline delay); when disk streaming is enabled the muxer writes straight into a `FileSystemWritableFileStream` instead of memory
-4. **MP4 muxing** — [Mediabunny](https://github.com/Vanilagy/mediabunny) (vendored, MPL-2.0, see [`vendor/mediabunny/`](vendor/mediabunny/)) packages the encoded stream into a standards-compliant MP4
-5. **Download** — the finished file saves directly to your device
+1. **Frame plan** — pure logic in `src/lib/frame-plan.ts` computes exact timestamps, starting at `00:00.000` and ending precisely on your final split.
+2. **Canvas rendering** — `src/lib/frame-painter.ts` paints each frame on a `<canvas>` with the selected font (loaded first), color and format.
+3. **Hardware encode** — frames are painted on the main thread (it owns the document Font Loading API) as transferable `ImageBitmap`s and encoded in the Vite-built worker (`src/workers/encode.worker.ts`) via WebCodecs H.264 in realtime mode. The worker owns the encoder, the MP4 muxer and the optional disk stream.
+4. **MP4 muxing** — [Mediabunny](https://github.com/Vanilagy/mediabunny) (vendored, MPL-2.0, see `src/vendor/mediabunny.LICENSE`) packages the encoded stream into a standards-compliant MP4.
+5. **Download** — the finished file saves directly to your device, or streams into the file you picked.
+
+The encode session (`src/workers/encode-session.ts`) and orchestrator (`src/lib/generator.ts`) take their platform touchpoints by injection, so frame plans, cancellation, fallback paths and picker failures are covered by unit tests rather than guessed.
 
 ## Project Structure
 
 ```
-index.html          Entry point — markup only, no inline JS/CSS
-css/                style.css (design system) + fonts.css (@font-face)
-js/                 app.js · config.js · preview.js · timer.js · generator.js · encode-worker.js
-fonts/              26 vendored .woff2 + licenses (see fonts/ATTRIBUTION.md)
-vendor/mediabunny/  Vendored MP4 muxer (MPL-2.0)
-server.mjs          Minimal static file server for local use
-screenshots/        README assets
+src/
+  components/   ConfigPanel, Monitor
+  hooks/        useTimerConfig, useGenerateFlow
+  lib/          timer, config, fonts, frame-plan, frame-painter,
+                muxer, generator, save-target (pure/testable logic)
+  styles/       Material 3 tokens, Rig styles, vendored fonts
+  ui/           thin React wrappers over @material/web
+  workers/      encode session + Vite worker adapter
+  vendor/       vendored mediabunny (MPL-2.0)
+fonts/          font licenses and attribution
+docs/           design spec and implementation plan
+public/screenshots/  README assets
 ```
 
-No build step, no transpiler, no framework — plain HTML/CSS/ES modules.
+React 19 + TypeScript strict + Material Web 2.5, built with Vite. Every font and the muxer are bundled or vendored — there is no runtime CDN.
 
 ## Browser Support
 
@@ -90,12 +108,12 @@ Disk streaming additionally requires the File System Access API (Chrome/Edge onl
 
 ## Privacy
 
-Everything runs locally: no uploads, no accounts, no analytics, no network calls after the page and its vendored assets load.
+Everything runs locally: no uploads, no accounts, no analytics, no network calls after the page and its bundled assets load.
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/Zash60/Ztime](https://github.com/Zash60/Ztime). Keep the no-build-step philosophy: plain HTML/CSS/JS, vendored dependencies, no runtime CDN.
+Issues and pull requests are welcome at [github.com/Zash60/Ztime](https://github.com/Zash60/Ztime). Keep the offline promise: no runtime CDN — dependencies are vendored or bundled into the build. Run `npm test` and `npm run build` before opening a PR.
 
 ## License
 
-Code: MIT (see [`LICENSE`](LICENSE)). Fonts: SIL Open Font License 1.1 / Ubuntu Font License 1.0 (see [`fonts/ATTRIBUTION.md`](fonts/ATTRIBUTION.md)). Mediabunny: MPL-2.0 (see [`vendor/mediabunny/LICENSE`](vendor/mediabunny/LICENSE)).
+Code: MIT (see [`LICENSE`](LICENSE)). Fonts: SIL Open Font License 1.1 / Ubuntu Font License 1.0 (see [`fonts/ATTRIBUTION.md`](fonts/ATTRIBUTION.md)). Mediabunny: MPL-2.0 (see [`src/vendor/mediabunny.LICENSE`](src/vendor/mediabunny.LICENSE)).
