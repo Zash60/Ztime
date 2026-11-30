@@ -8,7 +8,7 @@ import { useGenerateFlow } from './hooks/useGenerateFlow'
 import { useTimerConfig } from './hooks/useTimerConfig'
 import { estimate } from './lib/frame-plan'
 import { ensureFont, createFramePainter } from './lib/frame-painter'
-import { cancelledError, type GeneratorDeps, type SupportResult, type WorkerLike } from './lib/generator'
+import { type GeneratorDeps, type SupportResult, type WorkerLike } from './lib/generator'
 import type { MuxerModule } from './lib/muxer'
 import type { SaveHandleLike } from './workers/encode-session'
 
@@ -36,28 +36,17 @@ async function checkSupport(width: number, height: number): Promise<SupportResul
   }
 }
 
-// File System Access picker: AbortError is a quiet cancel; any other
-// failure falls back to memory so generation is never blocked. (Task 14
-// extracts this into src/lib/save-target.ts.)
-async function pickSaveHandle(config: { saveToDisk: boolean }): Promise<SaveHandleLike | null> {
-  if (!config.saveToDisk) return null
+// Raw File System Access picker. resolveSaveHandle() in the generator
+// decides when to call it and maps AbortError / picker failures.
+async function pickSaveHandle(): Promise<SaveHandleLike | null> {
   const win = window as Window & {
     showSaveFilePicker?: (opts: unknown) => Promise<SaveHandleLike>
   }
   if (typeof win.showSaveFilePicker !== 'function') return null
-  try {
-    return await win.showSaveFilePicker({
-      suggestedName: 'speedrun-timer.mp4',
-      types: [{ description: 'MP4 video', accept: { 'video/mp4': ['.mp4'] } }],
-    })
-  } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') {
-      const cancelled = cancelledError()
-      cancelled.message = 'Save cancelled.'
-      throw cancelled
-    }
-    return null
-  }
+  return win.showSaveFilePicker({
+    suggestedName: 'speedrun-timer.mp4',
+    types: [{ description: 'MP4 video', accept: { 'video/mp4': ['.mp4'] } }],
+  })
 }
 
 const PRODUCTION_DEPS: GeneratorDeps = {

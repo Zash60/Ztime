@@ -150,7 +150,7 @@ describe('generate', () => {
       createWorker: () => new FakeWorker('encode-error'),
       pickSaveHandle: async () => handle,
     })
-    await expect(generate(small, deps, {})).rejects.toThrow(/encoder exploded mid-stream/)
+    await expect(generate({ ...small, saveToDisk: true }, deps, {})).rejects.toThrow(/encoder exploded mid-stream/)
     expect(muxState.added).toBe(0) // main-thread fallback never ran
   })
 
@@ -174,10 +174,23 @@ describe('generate', () => {
       } as never
       return mux
     }
-    await expect(generate(small, deps, {})).rejects.toMatchObject({ code: 'CANCELLED' })
+    await expect(generate({ ...small, saveToDisk: true }, deps, {})).rejects.toMatchObject({ code: 'CANCELLED' })
     expect(worker.terminated).toBe(false) // worker was never created
     expect(muxState.cancelled).toBe(true) // output.cancel ran
     expect(abort).toHaveBeenCalled() // writable.abort ran — no partial file
+  })
+
+  it('cancels quietly when the save picker is aborted', async () => {
+    const { deps, worker } = makeDeps({
+      pickSaveHandle: async () => {
+        throw Object.assign(new Error('abort'), { name: 'AbortError' })
+      },
+    })
+    await expect(generate({ ...small, saveToDisk: true }, deps, {})).rejects.toMatchObject({
+      code: 'CANCELLED',
+      message: 'Save cancelled.',
+    })
+    expect(worker.posted).toHaveLength(0) // no init message was ever sent
   })
 
   it('cancels through the worker path: posts cancel and terminates the worker', async () => {

@@ -10,6 +10,7 @@ import { Select } from '../ui/Select'
 import { Switch } from '../ui/Switch'
 import { TextField } from '../ui/TextField'
 import type { Estimate } from '../lib/frame-plan'
+import { supportsFilePicker } from '../lib/save-target'
 
 export interface ConfigPanelProps {
   config: TimerConfig
@@ -27,14 +28,6 @@ export interface ConfigPanelProps {
   finish?: { time: string; detail: string }
   error?: string
   onRetry?(): void
-}
-
-// File System Access exists in Chrome/Edge only. Replaced by the shared
-// save-target helper in Task 14.
-function hasFilePicker(): boolean {
-  return typeof window !== 'undefined' && typeof (window as Window & {
-    showSaveFilePicker?: unknown
-  }).showSaveFilePicker === 'function'
 }
 
 export function ConfigPanel({
@@ -105,7 +98,7 @@ export function ConfigPanel({
           onValue={(v) => set({ background: v })}
           options={BACKGROUNDS}
         />
-        {hasFilePicker() ? (
+        {supportsFilePicker() ? (
           <Switch
             checked={saveToDisk}
             onChange={(checked) => set({ saveToDisk: checked })}

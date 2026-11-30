@@ -94,7 +94,7 @@ describe('useGenerateFlow', () => {
   it('cancel returns to idle silently', async () => {
     const abort = vi.fn(async (): Promise<void> => {})
     const handle = { createWritable: vi.fn(async () => ({ write: vi.fn(async () => {}), close: vi.fn(async () => {}), abort } as unknown as WritableLike)) }
-    const { result } = renderHook(() => useGenerateFlow({ config: small, deps: makeDeps({
+    const { result } = renderHook(() => useGenerateFlow({ config: { ...small, saveToDisk: true }, deps: makeDeps({
       pickSaveHandle: async () => handle,
       isCancelled: (() => {
         let calls = 0

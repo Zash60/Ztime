@@ -4,6 +4,7 @@
 // whole flow — worker path, main-thread fallback, cancel, unsupported — is
 // testable under Vitest.
 import { framePlan, encoderSettings } from './frame-plan'
+import { resolveSaveHandle } from './save-target'
 import { validateMuxer, type MuxerModule, type WritableLike } from './muxer'
 import type { TimerConfig } from './config'
 import type { FramePainter, PainterOptions } from './frame-painter'
@@ -65,7 +66,9 @@ export interface GeneratorDeps {
   createImageBitmap(canvas: HTMLCanvasElement): Promise<ImageBitmap>
   createWorker(): WorkerLike
   importMuxer(): Promise<MuxerModule>
-  pickSaveHandle(config: TimerConfig): Promise<SaveHandleLike | null>
+  // Raw File System Access picker — resolveSaveHandle() decides whether it
+  // runs at all and maps AbortError / picker failures.
+  pickSaveHandle(): Promise<SaveHandleLike | null>
   now(): number
   isCancelled?(): boolean
 }
@@ -124,7 +127,13 @@ export async function generate(
   await deps.ensureFont(config.font)
   checkCancelled()
 
-  const saveHandle = await deps.pickSaveHandle(config)
+  const save = await resolveSaveHandle(config, () => deps.pickSaveHandle())
+  if (save.cancelled) {
+    const e = cancelledError()
+    e.message = 'Save cancelled.'
+    throw e
+  }
+  const saveHandle = save.handle
   checkCancelled()
 
   const startedAt = deps.now()
