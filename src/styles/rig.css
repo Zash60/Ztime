@@ -153,6 +153,27 @@ body {
 
 /* ---- native controls themed with tokens (font color, Typography fold) - */
 
+.rig-switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.rig-switch-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.rig-switch-label small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .rig-color-input {
   width: 64px;
   height: 40px;

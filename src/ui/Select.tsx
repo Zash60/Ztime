@@ -10,6 +10,10 @@
 //      React-driven value set at mount is too early for.
 import { useEffect, useRef } from 'react'
 import '@material/web/select/outlined-select.js'
+// outlined-select.js does NOT import the option element: without this side
+// effect the browser renders md-select-option as an unknown element (no
+// md-menu-item marker, no menu.items, empty closed-field label).
+import '@material/web/select/select-option.js'
 
 type SelectEl = HTMLElement & { value?: string; select(value: string): void }
 type OptionEl = HTMLElement & { value?: string; selected?: boolean; displayText?: string }

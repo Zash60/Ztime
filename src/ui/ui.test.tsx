@@ -28,6 +28,12 @@ describe('Select', () => {
     { value: 'cc', label: 'M:SS.cc' },
   ]
 
+  // Regression: outlined-select.js does not register md-select-option.
+  it('registers both MW elements the closed-field label needs', () => {
+    expect(customElements.get('md-outlined-select')).toBeTruthy()
+    expect(customElements.get('md-select-option')).toBeTruthy()
+  })
+
   it('labels come from slotted headline, not an attribute', async () => {
     const { container } = render(<Select label="Format" value="mmm" onValue={() => {}} options={options} />)
     await waitFor(() => {
