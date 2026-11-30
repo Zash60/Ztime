@@ -1,0 +1,215 @@
+/* Ztime — Rig identity: base styles and app shell.
+   Rules: no shadows anywhere (elevation is tonal surface steps), hairline
+   borders, mono-led typography, cobalt only for state. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--rig-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---- shell ---------------------------------------------------------- */
+
+.rig-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rig-masthead {
+  border-bottom: var(--rig-hairline);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.rig-masthead-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.rig-brand {
+  font-family: var(--rig-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-sys-color-on-surface);
+}
+
+.rig-tag {
+  font-family: var(--rig-mono);
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rig-promise {
+  font-size: 0.8125rem;
+  color: var(--md-sys-color-on-surface-variant);
+  max-width: 46ch;
+}
+
+.rig-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Two columns: compact config left, timer monitor (the hero) right.
+   Stacks under 900px. */
+.rig-app {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .rig-app {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rig-footer {
+  border-top: var(--rig-hairline);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.rig-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.rig-footer a {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.rig-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---- monitor (the hero) --------------------------------------------- */
+
+.rig-monitor {
+  border: var(--rig-hairline-strong);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: #000;
+  overflow: hidden;
+}
+
+.rig-monitor canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.rig-monitor-caption {
+  font-family: var(--rig-mono);
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  background: var(--md-sys-color-surface-container);
+  border-top: var(--rig-hairline);
+  padding: 8px 12px;
+}
+
+/* ---- native controls themed with tokens (font color, Typography fold) - */
+
+.rig-color-input {
+  width: 64px;
+  height: 40px;
+  padding: 2px;
+  border: var(--rig-hairline-strong);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-surface-container-highest);
+  cursor: pointer;
+}
+
+.rig-disclosure {
+  border: var(--rig-hairline);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.rig-disclosure > summary {
+  font-family: var(--rig-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.rig-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rig-disclosure > summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-emphasized);
+}
+
+.rig-disclosure[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.rig-disclosure > summary:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.rig-disclosure-body {
+  padding: 4px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
