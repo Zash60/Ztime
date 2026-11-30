@@ -34,12 +34,33 @@ describe('validateConfig', () => {
   })
 })
 
+const REMOVED_FONTS = [
+  'Roboto Mono', 'Noto Sans Mono', 'Overpass Mono',
+  'Cousine', 'Kode Mono', 'Sometype Mono',
+] as const
+
+const KEPT_FONTS = [
+  'JetBrains Mono', 'Space Mono', 'Share Tech Mono', 'Ubuntu Mono',
+  'Cascadia Code', 'VT323', 'IBM Plex Mono', 'Source Code Pro',
+  'Fira Code', 'Inconsolata', 'PT Mono', 'DM Mono', 'Anonymous Pro',
+  'Cutive Mono', 'Red Hat Mono', 'Azeret Mono', 'Martian Mono',
+  'Spline Sans Mono', 'B612 Mono', 'Fragment Mono', 'System monospace',
+] as const
+
 describe('FONT_FAMILIES', () => {
-  it('ships the 26 vendored faces + system fallback', () => {
-    expect(FONT_FAMILIES).toHaveLength(27)
+  it('ships the 20 vendored faces + system fallback in the chosen order', () => {
+    expect(FONT_FAMILIES.map((f) => f.label)).toEqual([...KEPT_FONTS])
+    expect(FONT_FAMILIES).toHaveLength(21)
     expect(FONT_FAMILIES[0].value).toBe('JetBrains Mono')
-    expect(FONT_FAMILIES[26].cssFamily).toBe('monospace')
+    expect(FONT_FAMILIES[20].cssFamily).toBe('monospace')
   })
+
+  it('does not offer the removed look-alike faces', () => {
+    for (const name of REMOVED_FONTS) {
+      expect(FONT_FAMILIES.some((f) => f.value === name)).toBe(false)
+    }
+  })
+
   it('quotes every vendored family for cssFamily use', () => {
     expect(FONT_FAMILIES[0].cssFamily).toBe("'JetBrains Mono', monospace")
   })
