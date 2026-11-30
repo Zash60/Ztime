@@ -19,7 +19,7 @@ Generate pixel-accurate MP4 videos of a speedrun timer counting from 0 to your f
 - **Configurable FPS** — 1–240, including fractional rates (23.976, 29.97, 59.94)
 - **Multiple resolutions** — HD 720p, Full HD 1080p, 4K
 - **11 timer formats** — from `M:SS.mmm` to `H:MM:SS` and centisecond/decisecond variants
-- **26 vendored monospace fonts** — JetBrains Mono, Space Mono, Share Tech Mono, Ubuntu Mono, Cascadia Code, VT323, Roboto Mono, IBM Plex Mono, Source Code Pro, Fira Code, Inconsolata, PT Mono, Noto Sans Mono, DM Mono, Anonymous Pro, Cutive Mono, Cousine, Overpass Mono, Red Hat Mono, Azeret Mono, Martian Mono, Sometype Mono, Spline Sans Mono, B612 Mono, Kode Mono, Fragment Mono — no CDN, no system-font dependency
+- **20 vendored monospace fonts** — JetBrains Mono, Space Mono, Share Tech Mono, Ubuntu Mono, Cascadia Code, VT323, IBM Plex Mono, Source Code Pro, Fira Code, Inconsolata, PT Mono, DM Mono, Anonymous Pro, Cutive Mono, Red Hat Mono, Azeret Mono, Martian Mono, Spline Sans Mono, B612 Mono, Fragment Mono — no CDN, no system-font dependency
 - **Hardware-accelerated encoding** — WebCodecs H.264 with realtime latency mode, running in a dedicated Vite-built Web Worker; the UI stays responsive and muxing never blocks the main thread
 - **Optional disk streaming** — with the File System Access API (Chrome/Edge) the MP4 is written straight to the file you pick as it encodes instead of being buffered in memory — a big win on long or 4K exports
 - **Per-export timing breakdown** — paint / encode / finalize timings are logged to the console on every export
@@ -59,7 +59,7 @@ Deployment is automated by `.github/workflows/deploy.yml` on pushes to `master`.
 | Resolution | 1280×720, 1920×1080, 3840×2160 | 1920×1080 |
 | Background | Black, White, Red, Green, Blue | Black |
 | Stream to disk | Off/on — pick a file, MP4 is streamed to it as it encodes (Chrome/Edge) | Off |
-| Font family | 26 vendored monospace faces + system fallback | JetBrains Mono |
+| Font family | 20 vendored monospace faces + system fallback | JetBrains Mono |
 | Font size | 8–200 px | 180 |
 | Font color | Any hex color | `#ffffff` |
 | Time format | 11 formats (mmm, cc, d, s, hmmm, hcc, hd, hs, ssmmm, sscc, ssd) | `M:SS.mmm` |
