@@ -10,3 +10,7 @@ speedrun-timer-demo.mp4
 .captured-*
 ztime-dom-captured.html
 mcp-test-*.png
+docs/superpowers/fixtures/*.mp4
+node_modules/
+dist/
+*.local

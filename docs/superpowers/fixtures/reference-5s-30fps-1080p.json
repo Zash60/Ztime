@@ -1,0 +1,9 @@
+{
+  "source": "current static app (git 5a712bb), generated 2026-11-30 in Chromium",
+  "config": { "finalTime": "00:05.000", "fps": 30, "resolution": "1920x1080", "background": "#000000", "font": "JetBrains Mono", "format": "M:SS.mmm" },
+  "bytes": 327299,
+  "ftyp": "isom",
+  "movieDurationSec": 5.0333,
+  "videoTrack": { "timescale": 30, "duration": 151, "samples": 151, "fps": 30 },
+  "note": "Acceptance bar for Task 16: same duration (frames/fps), sample count, track fps and codec — byte-identity is not required (hardware H.264 is not deterministic)."
+}
