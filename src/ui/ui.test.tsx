@@ -67,4 +67,19 @@ describe('Switch', () => {
     fireEvent.change(sw, { target: { selected: true } })
     expect(onChange).toHaveBeenCalledWith(true)
   })
+
+  // Regression: clicking anywhere inside the row must not implicitly toggle
+  // the switch — only the switch itself may change state. A native <label>
+  // wrapper would activate the wrapped control on every click inside it.
+  it('toggles only from the switch itself, not from the label text', () => {
+    const onChange = vi.fn()
+    const { container } = render(<Switch checked={false} onChange={onChange} label="Stream to disk" />)
+    const row = container.querySelector('.rig-switch-row')
+    expect(row?.tagName).not.toBe('LABEL')
+    const sw = container.querySelector('md-switch') as SwitchEl
+    const labelText = container.querySelector('.rig-switch-label')
+    fireEvent.click(labelText!)
+    expect(onChange).not.toHaveBeenCalled()
+    expect(sw.selected).toBe(false)
+  })
 })

@@ -184,6 +184,24 @@ body {
   cursor: pointer;
 }
 
+/* Outlined selects stay rounded when focused/activated. */
+md-outlined-select {
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+md-outlined-select:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* Filled buttons keep their text inside the button shape. */
+.rig-actions md-filled-button {
+  min-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .rig-disclosure {
   border: var(--rig-hairline);
   border-radius: var(--md-sys-shape-corner-medium);

@@ -21,7 +21,7 @@ export function Switch({ checked, onChange, label, supportingText }: SwitchProps
     if (el && el.selected !== checked) el.selected = checked
   }, [checked])
   return (
-    <label className="rig-switch-row">
+    <div className="rig-switch-row">
       <md-switch
         ref={ref}
         onChange={(e) => onChange((e.target as SwitchEl).selected ?? false)}
@@ -30,6 +30,6 @@ export function Switch({ checked, onChange, label, supportingText }: SwitchProps
         {label}
         {supportingText ? <small>{supportingText}</small> : null}
       </span>
-    </label>
+    </div>
   )
 }
