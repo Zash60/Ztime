@@ -75,6 +75,12 @@ export interface EncodeSession {
   cancel(): Promise<void>
 }
 
+// Wire protocol as the worker receives it (the old self.onmessage payloads).
+export type InMessage =
+  | ({ type: 'init' } & EncodeInitParams)
+  | ({ type: 'frame' } & EncodeFrameParams)
+  | { type: 'cancel' }
+
 interface SessionState {
   mux: MuxerModule
   output: import('../lib/muxer').OutputLike
