@@ -29,6 +29,11 @@ export interface VideoSampleSourceLike {
   add(sample: VideoSampleLike): Promise<void>
 }
 
+// Main-thread fallback source: paints straight from the canvas.
+export interface CanvasSourceLike {
+  add(timestamp: number, duration: number): Promise<void>
+}
+
 export interface MuxerModule {
   Output: new (opts: { format: unknown; target: unknown }) => OutputLike
   Mp4OutputFormat: new () => unknown
@@ -36,12 +41,13 @@ export interface MuxerModule {
   StreamTarget: new (writable: WritableLike, opts?: { chunked?: boolean }) => unknown
   VideoSampleSource: new (opts: { codec: string; latencyMode: string; quality: unknown }) => VideoSampleSourceLike
   VideoSample: new (bitmap: unknown, opts: { timestamp: number; duration: number }) => VideoSampleLike
+  CanvasSource: new (canvas: unknown, opts: { codec: string; latencyMode: string; quality: unknown }) => CanvasSourceLike
   Quality: new (opts: { bitrate: number }) => unknown
 }
 
 const REQUIRED_EXPORTS = [
   'Output', 'Mp4OutputFormat', 'BufferTarget', 'StreamTarget',
-  'VideoSampleSource', 'VideoSample', 'Quality',
+  'VideoSampleSource', 'VideoSample', 'CanvasSource', 'Quality',
 ] as const
 
 // Same guard and same message as js/encode-worker.js: a partially-loaded

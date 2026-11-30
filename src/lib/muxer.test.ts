@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { validateMuxer } from './muxer'
 
-const NAMES = ['Output', 'Mp4OutputFormat', 'BufferTarget', 'StreamTarget', 'VideoSampleSource', 'VideoSample', 'Quality'] as const
+const NAMES = ['Output', 'Mp4OutputFormat', 'BufferTarget', 'StreamTarget', 'VideoSampleSource', 'VideoSample', 'CanvasSource', 'Quality'] as const
 
 function completeModule() {
   return Object.fromEntries(NAMES.map((n) => [n, class {}]))

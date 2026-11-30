@@ -34,6 +34,11 @@ function stubMuxer(st: Stub): MuxerModule {
     constructor(opts: unknown) { this.opts = opts }
     async add(sample: unknown) { st.added.push(sample) }
   }
+  class CanvasSource {
+    canvas: unknown; opts: unknown
+    constructor(canvas: unknown, opts: unknown) { this.canvas = canvas; this.opts = opts }
+    async add(_timestamp: number, _duration: number) {}
+  }
   class Output {
     target: unknown
     constructor(opts: { format: unknown; target: unknown }) { this.target = opts.target }
@@ -42,7 +47,7 @@ function stubMuxer(st: Stub): MuxerModule {
     async finalize() { st.finalized = true }
     async cancel() { st.cancelled = true }
   }
-  return { Output, Mp4OutputFormat, BufferTarget, StreamTarget, VideoSampleSource, VideoSample, Quality } as unknown as MuxerModule
+  return { Output, Mp4OutputFormat, BufferTarget, StreamTarget, VideoSampleSource, VideoSample, CanvasSource, Quality } as unknown as MuxerModule
 }
 
 function makeStub(): Stub {
